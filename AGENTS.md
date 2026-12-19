@@ -1,8 +1,7 @@
 # AGENTS.md — engine-openai
 
 Notes for anyone changing engine-openai, the engine wrapper for OpenAI. Its
-consumer is helmer-transceiver; the engine contract is
-`docs/architecture/ENGINE_CONTRACT.md` there. The key is `OPENAI_API_KEY`.
+consumer is the Transceiver, which holds the engine contract. The key is `OPENAI_API_KEY`.
 
 ## Two shapes
 
