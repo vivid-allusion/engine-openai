@@ -1,3 +1,5 @@
-# The skeleton has no third-party runtime dependency: submit, poll and download
-# are plain REST over urllib, so a new engine adds nothing to the fleet's
-# dependency surface. A provider whose API is a vendor SDK belongs here instead.
+# certifi: urllib uses its certificate list, because the system store on a fresh
+# Windows lacks roots that OpenAI's connection needs. Submit, poll and download
+# are otherwise plain REST over urllib. A provider whose API is a vendor SDK
+# belongs here instead.
+certifi
