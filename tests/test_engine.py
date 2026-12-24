@@ -9,9 +9,7 @@ from engine_openai import Engine, EngineError, InputFile  # noqa: E402
 from engine_openai.transport import ProviderError  # noqa: E402
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"pixels"
-MP4 = b"\x00\x00\x00\x18ftypmp42" + b"pixels"
 IMG = "gpt-image-2.5-sunburst"
-VID = "sora-2"
 
 
 class FakeClient:
@@ -130,23 +128,6 @@ def test_an_empty_answer_is_an_error(tmp_path, monkeypatch):
     results = make_engine(tmp_path, monkeypatch, client).run([an_input(tmp_path)])
     assert results[0].status == "error"
     assert "No output" in results[0].error_msg
-
-
-def test_video_submits_a_form_polls_and_fetches_the_content(tmp_path, monkeypatch):
-    client = FakeClient(
-        [{"id": "job-1", "status": "queued"},
-         {"id": "job-1", "status": "in_progress"},
-         {"id": "job-1", "status": "completed"}],
-        payload=MP4,
-    )
-    results = make_engine(tmp_path, monkeypatch, client, endpoint=VID, media_type="video").run(
-        [an_input(tmp_path, prompt="a slow dolly shot")]
-    )
-    assert [r.status for r in results] == ["ok"]
-    assert results[0].path.suffix == ".mp4"
-    assert client.forms[0]["path"] == "videos"
-    assert client.forms[0]["fields"]["model"] == VID
-    assert any(call["path"] == "videos/job-1/content" for call in client.calls)
 
 
 def test_a_fatal_error_stops_the_batch(tmp_path, monkeypatch):

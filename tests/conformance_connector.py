@@ -14,7 +14,6 @@ class OpenAIConnector(Connector):
 
     entries = {
         "text_to_image": "IMG-Models/gpt-image-2-5-sunburst.toml",
-        "image_to_video": "VID-Models/sora-2.toml",
     }
 
     provider_modules = ()

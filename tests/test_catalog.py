@@ -11,7 +11,7 @@ from engine_openai.catalog import load_catalog  # noqa: E402
 def test_both_families_are_present():
     catalog = load_catalog()
     assert [s.id for s in catalog.specs() if s.category == "IMG"]
-    assert [s.id for s in catalog.specs() if s.category == "VID"]
+    assert not [s.id for s in catalog.specs() if s.category == "VID"]
 
 
 def test_images_are_synchronous_and_video_is_not():

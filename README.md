@@ -2,10 +2,9 @@
 
 Engine wrapper for **OpenAI** — images and video behind one interface.
 
-**16 catalogued models, taken from OpenAI's own OpenAPI document (captured
-2026-11-04, extended 2026-11-07):** 14 image ids — including
-`gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` — and 2 video ids
-(`sora-2`, `sora-2-pro`). Each model's state is evidence-based; see
+**8 catalogued models, taken from OpenAI's own OpenAPI document (captured
+2026-11-04, extended 2026-11-07):** 8 image ids, including
+`gpt-image-2.6-sunburst` and `gpt-image-2.6-flare`. Each model's state is evidence-based; see
 `status.json`.
 
 ## Two shapes, one interface
